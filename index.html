@@ -1,0 +1,170 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Code Breakers</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">CODE <span>BREAKERS</span></div>
+      <div class="hud">
+        <div class="hud-item">
+          <span class="icon">💾</span><span id="df">0</span>
+        </div>
+        <div class="hud-item">
+          <span class="icon">❤️</span><span id="lives">3</span>
+        </div>
+        <div class="hud-item">
+          <span class="icon">🛡️</span><span id="shield">0</span>
+        </div>
+      </div>
+    </header>
+
+
+    <main class="main">
+      <!-- MENU -->
+      <section id="menu" class="panel">
+        <h1>Main Menu</h1>
+        <div class="menu-grid">
+          <button id="btnPlay" class="action">Play</button>
+          <button id="btnStore" class="action">Store</button>
+          <button id="btnAchievements" class="action">Achievements</button>
+          <button id="btnUpdateLog" class="secondary">Update Log</button>
+        </div>
+
+
+        <div id="modeSelect" class="subpanel hidden">
+          <h2>Select Mode</h2>
+          <div class="mode-row">
+            <button id="btnClassic" class="action">Classic (100 Levels)</button>
+            <button id="btnEndless" class="action">Endless</button>
+          </div>
+
+
+          <!-- CLASSIC MODE -->
+          <div id="classicLevelPicker" class="hidden">
+            <label for="levelSelect">Choose Level:</label>
+            <select id="levelSelect"></select>
+            <button id="btnStartClassic" class="primary">Start Classic</button>
+          </div>
+
+
+          <!-- ENDLESS MODE -->
+          <div id="endlessStart" class="hidden">
+            <button id="btnStartEndless" class="primary">Start Endless</button>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- STORE -->
+      <section id="store" class="panel hidden">
+        <div class="tabs">
+          <button class="tab active" data-tab="upgrades">Upgrades</button>
+          <button class="tab" data-tab="skins">Skins</button>
+        </div>
+
+
+        <div id="tab-upgrades" class="tabcontent">
+          <h2>Upgrades</h2>
+          <div class="grid">
+            <div class="card">
+              <h3>Speed</h3>
+              <p>+10% speed per level (max +50%)</p>
+              <p>Level: <span id="lvl-speed">0</span> / 5</p>
+              <button id="buy-speed" class="buy">Buy (50)</button>
+            </div>
+            <div class="card">
+              <h3>Damage</h3>
+              <p>+15% damage per level (max +75%)</p>
+              <p>Level: <span id="lvl-damage">0</span> / 5</p>
+              <button id="buy-damage" class="buy">Buy (50)</button>
+            </div>
+            <div class="card">
+              <h3>Double Laser</h3>
+              <p>2 beams, spread scales</p>
+              <p>Level: <span id="lvl-double">0</span> / 3</p>
+              <button id="buy-double" class="buy">Buy (150)</button>
+            </div>
+            <div class="card">
+              <h3>Triple Laser</h3>
+              <p>3 beams, spread scales</p>
+              <p>Level: <span id="lvl-triple">0</span> / 3</p>
+              <button id="buy-triple" class="buy">Buy (300)</button>
+            </div>
+            <div class="card">
+              <h3>Shield</h3>
+              <p>+1 hit per level (regen scales)</p>
+              <p>Level: <span id="lvl-shield">0</span> / 5</p>
+              <button id="buy-shield" class="buy">Buy (200)</button>
+            </div>
+          </div>
+          <button id="backFromStore1" class="secondary">Back</button>
+        </div>
+
+
+        <div id="tab-skins" class="tabcontent hidden">
+          <h2>Skins</h2>
+          <div class="skins-grid" id="skinsGrid"></div>
+          <button id="backFromStore2" class="secondary">Back</button>
+        </div>
+      </section>
+
+
+      <!-- ACHIEVEMENTS -->
+      <section id="achievements" class="panel hidden">
+        <h2>Achievements</h2>
+        <div class="ach-grid" id="achGrid"></div>
+        <button id="backFromAch" class="secondary">Back</button>
+      </section>
+
+
+      <!-- UPDATE LOG -->
+      <section id="log" class="panel hidden">
+        <h2>Update Log</h2>
+        <div class="logbox">
+          <p><strong>Release v1.0</strong> — Code Breakers officially launches!</p>
+          <ul>
+            <li>Classic Mode (100 Levels)</li>
+            <li>Endless Mode</li>
+            <li>Player Upgrades with progression & MAX tiers</li>
+            <li>Unlockable Skins via Achievements</li>
+            <li>Shield & Laser Upgrades</li>
+            <li>Barriers</li>
+            <li>Mini-Bosses, Major Bosses & Titans</li>
+            <li>Achievements & Rewards system</li>
+          </ul>
+        </div>
+        <button id="backFromLog" class="secondary">Close</button>
+      </section>
+
+
+      <!-- GAME -->
+      <section id="game" class="panel hidden">
+        <canvas id="canvas" width="800" height="600"></canvas>
+        <div class="game-controls">
+          <button id="btnQuit" class="secondary">Quit</button>
+          <span id="waveLabel">Wave 1</span>
+        </div>
+        <div id="toast" class="toast hidden"></div>
+      </section>
+    </main>
+  </div>
+
+
+  <script src="game.js"></script>
+  <script>
+    // Populate level select with 1–100
+    const levelSelect = document.getElementById("levelSelect");
+    for (let i = 1; i <= 100; i++) {
+      const option = document.createElement("option");
+      option.value = i;
+      option.textContent = `Level ${i}`;
+      levelSelect.appendChild(option);
+    }
+  </script>
+</body>
+</html>
